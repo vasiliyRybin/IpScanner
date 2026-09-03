@@ -424,6 +424,17 @@ namespace APP___IpScanner
 
         private bool TryGetRangeAsUInt32(out uint start, out uint end)
         {
+            var res = IPAddress.TryParse(startRangeBox.Text.Trim(), out _startIpRange);
+            res &= IPAddress.TryParse(EndRangeBox.Text.Trim(), out _endIpRange);
+
+            if(!res)
+            {
+                MessageBox.Show("One of the IP ranges is invalid.");
+                start = 0;
+                end = 0;    
+                return false;
+            }
+
             var startBytes = _startIpRange.GetAddressBytes();
             var endBytes = _endIpRange.GetAddressBytes();
 
