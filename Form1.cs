@@ -207,18 +207,20 @@ namespace APP___IpScanner
             string mac = FindMacInArpLines(ip);
             if (!string.IsNullOrEmpty(mac)) return mac;
 
-            if ((DateTime.UtcNow - _lastArpRefreshUtc).TotalMilliseconds >= ArpRefreshIntervalMs)
-            {
-                RefreshArpTable();
-                mac = FindMacInArpLines(ip);
-            }
-
-            return mac;
+            // The ARP entry is created by the ping that was just sent,
+            // so after a miss the table is always re-read once.
+            RefreshArpTable();
+            return FindMacInArpLines(ip);
         }
-
         private string FindMacInArpLines(IPAddress ip)
         {
-            string line = _arpLines?.FirstOrDefault(l => l.Contains(ip.ToString()));
+            string target = ip.ToString();
+            string line = _arpLines?.FirstOrDefault(l =>
+            {
+                var parts = l.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
+                return parts.Length >= 2 && parts[0] == target;
+            });
+
             if (line == null) return string.Empty;
 
             return MacRegex.Match(line).Value.ToUpperInvariant();
@@ -289,6 +291,13 @@ namespace APP___IpScanner
 
             byte[] bytes = address.GetAddressBytes();
             return bytes.Length > 0 && (bytes[0] & 0x02) != 0;
+        }
+
+        private static string DescribeVendor(string mac, string vendor)
+        {
+            if (string.IsNullOrEmpty(mac)) return "N/A";
+            if (!string.IsNullOrEmpty(vendor)) return vendor;
+            return IsLocallyAdministered(mac) ? "Randomized MAC" : "Unknown";
         }
 
         /// <summary>Offline lookup. Returns an empty string when nothing matches.</summary>
@@ -496,8 +505,7 @@ namespace APP___IpScanner
 
                 string vendor = await ResolveVendorAsync(mac, ct);
 
-                if (!string.IsNullOrEmpty(vendor) && rowIndex < resultList.Rows.Count)
-                    resultList.Rows[rowIndex].Cells[ColVendor].Value = vendor;
+                if (rowIndex < resultList.Rows.Count) resultList.Rows[rowIndex].Cells[ColVendor].Value = DescribeVendor(mac, vendor);
 
                 return PingResult.Success;
             }
@@ -530,7 +538,7 @@ namespace APP___IpScanner
 
             row.Cells[ColIp].Value = ip;
             row.Cells[ColRtt].Value = rtt;
-            row.Cells[ColMac].Value = mac;
+            row.Cells[ColMac].Value = string.IsNullOrEmpty(mac) ? "N/A" : mac;
             row.Cells[ColVendor].Value = string.Empty;
 
             if (rtt > CriticalLatencyMs)

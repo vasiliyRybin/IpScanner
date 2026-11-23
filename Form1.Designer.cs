@@ -50,9 +50,10 @@ namespace APP___IpScanner
             // 
             // startRangeBox
             // 
-            this.startRangeBox.Location = new System.Drawing.Point(12, 64);
+            this.startRangeBox.Location = new System.Drawing.Point(14, 80);
+            this.startRangeBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.startRangeBox.Name = "startRangeBox";
-            this.startRangeBox.Size = new System.Drawing.Size(130, 22);
+            this.startRangeBox.Size = new System.Drawing.Size(146, 26);
             this.startRangeBox.TabIndex = 1;
             this.startRangeBox.Text = "1.1.1.1";
             this.startRangeBox.Leave += new System.EventHandler(this.startRangeBox_Leave);
@@ -61,27 +62,28 @@ namespace APP___IpScanner
             // 
             this.iPseparator.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.iPseparator.AutoSize = true;
-            this.iPseparator.Location = new System.Drawing.Point(148, 67);
+            this.iPseparator.Location = new System.Drawing.Point(166, 84);
             this.iPseparator.Name = "iPseparator";
-            this.iPseparator.Size = new System.Drawing.Size(13, 17);
+            this.iPseparator.Size = new System.Drawing.Size(14, 20);
             this.iPseparator.TabIndex = 3;
             this.iPseparator.Text = "-";
             // 
             // label1
             // 
             this.label1.AutoSize = true;
-            this.label1.Location = new System.Drawing.Point(12, 45);
+            this.label1.Location = new System.Drawing.Point(14, 56);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(54, 17);
+            this.label1.Size = new System.Drawing.Size(61, 20);
             this.label1.TabIndex = 4;
             this.label1.Text = "Range:";
             // 
             // startButton
             // 
             this.startButton.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.startButton.Location = new System.Drawing.Point(12, 11);
+            this.startButton.Location = new System.Drawing.Point(14, 14);
+            this.startButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.startButton.Name = "startButton";
-            this.startButton.Size = new System.Drawing.Size(106, 32);
+            this.startButton.Size = new System.Drawing.Size(119, 40);
             this.startButton.TabIndex = 5;
             this.startButton.Text = "Start scan";
             this.startButton.UseVisualStyleBackColor = true;
@@ -90,9 +92,10 @@ namespace APP___IpScanner
             // stopButton
             // 
             this.stopButton.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-            this.stopButton.Location = new System.Drawing.Point(125, 11);
+            this.stopButton.Location = new System.Drawing.Point(141, 14);
+            this.stopButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.stopButton.Name = "stopButton";
-            this.stopButton.Size = new System.Drawing.Size(106, 32);
+            this.stopButton.Size = new System.Drawing.Size(119, 40);
             this.stopButton.TabIndex = 6;
             this.stopButton.Text = "Stop";
             this.stopButton.UseVisualStyleBackColor = true;
@@ -101,9 +104,10 @@ namespace APP___IpScanner
             // saveResults
             // 
             this.saveResults.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.saveResults.Location = new System.Drawing.Point(1022, 367);
+            this.saveResults.Location = new System.Drawing.Point(1150, 459);
+            this.saveResults.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.saveResults.Name = "saveResults";
-            this.saveResults.Size = new System.Drawing.Size(98, 81);
+            this.saveResults.Size = new System.Drawing.Size(110, 101);
             this.saveResults.TabIndex = 7;
             this.saveResults.Text = "Save results";
             this.saveResults.UseVisualStyleBackColor = true;
@@ -111,9 +115,10 @@ namespace APP___IpScanner
             // 
             // EndRangeBox
             // 
-            this.EndRangeBox.Location = new System.Drawing.Point(167, 64);
+            this.EndRangeBox.Location = new System.Drawing.Point(188, 80);
+            this.EndRangeBox.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.EndRangeBox.Name = "EndRangeBox";
-            this.EndRangeBox.Size = new System.Drawing.Size(127, 22);
+            this.EndRangeBox.Size = new System.Drawing.Size(142, 26);
             this.EndRangeBox.TabIndex = 11;
             this.EndRangeBox.Text = "255.255.255.255";
             this.EndRangeBox.Leave += new System.EventHandler(this.EndRangeBox_Leave);
@@ -133,7 +138,8 @@ namespace APP___IpScanner
             this.ping,
             this.MAC,
             this.vendor});
-            this.resultList.Location = new System.Drawing.Point(12, 92);
+            this.resultList.Location = new System.Drawing.Point(14, 115);
+            this.resultList.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.resultList.Name = "resultList";
             this.resultList.ReadOnly = true;
             this.resultList.RowHeadersWidth = 51;
@@ -141,7 +147,7 @@ namespace APP___IpScanner
             this.resultList.RowTemplate.ReadOnly = true;
             this.resultList.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
             this.resultList.ShowEditingIcon = false;
-            this.resultList.Size = new System.Drawing.Size(1002, 353);
+            this.resultList.Size = new System.Drawing.Size(1127, 441);
             this.resultList.TabIndex = 12;
             // 
             // IP
@@ -181,34 +187,35 @@ namespace APP___IpScanner
             // 
             this.progressBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.progressBar1.Location = new System.Drawing.Point(359, 12);
+            this.progressBar1.Location = new System.Drawing.Point(404, 15);
+            this.progressBar1.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.progressBar1.Name = "progressBar1";
-            this.progressBar1.Size = new System.Drawing.Size(655, 31);
+            this.progressBar1.Size = new System.Drawing.Size(737, 39);
             this.progressBar1.TabIndex = 13;
             // 
             // IPInfoLabel
             // 
             this.IPInfoLabel.AutoSize = true;
-            this.IPInfoLabel.Location = new System.Drawing.Point(300, 67);
+            this.IPInfoLabel.Location = new System.Drawing.Point(338, 84);
             this.IPInfoLabel.Name = "IPInfoLabel";
-            this.IPInfoLabel.Size = new System.Drawing.Size(75, 17);
+            this.IPInfoLabel.Size = new System.Drawing.Size(85, 20);
             this.IPInfoLabel.TabIndex = 14;
             this.IPInfoLabel.Text = "Current IP:";
             // 
             // IPlabel
             // 
             this.IPlabel.AutoSize = true;
-            this.IPlabel.Location = new System.Drawing.Point(381, 67);
+            this.IPlabel.Location = new System.Drawing.Point(429, 84);
             this.IPlabel.Name = "IPlabel";
-            this.IPlabel.Size = new System.Drawing.Size(52, 17);
+            this.IPlabel.Size = new System.Drawing.Size(57, 20);
             this.IPlabel.TabIndex = 15;
             this.IPlabel.Text = "0.0.0.0";
             // 
             // mainWindow
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1132, 457);
+            this.ClientSize = new System.Drawing.Size(1274, 571);
             this.Controls.Add(this.IPlabel);
             this.Controls.Add(this.IPInfoLabel);
             this.Controls.Add(this.progressBar1);
@@ -221,9 +228,10 @@ namespace APP___IpScanner
             this.Controls.Add(this.iPseparator);
             this.Controls.Add(this.startRangeBox);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.MinimumSize = new System.Drawing.Size(1150, 504);
+            this.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
+            this.MinimumSize = new System.Drawing.Size(1291, 616);
             this.Name = "mainWindow";
-            this.Text = "Super Smart Neural IP Scanner";
+            this.Text = "IP Scanner";
             ((System.ComponentModel.ISupportInitialize)(this.resultList)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
